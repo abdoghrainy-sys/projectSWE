@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHome OS — Automation &amp; Energy Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>SmartHome OS</h1>
+          <p class="subtitle">Automation &amp; Energy Management • GoF Design Patterns</p>
+        </div>
+      </div>
+
+      <div class="context-controls">
+        <div class="control-group">
+          <label for="homeSelect">Household</label>
+          <select id="homeSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="userSelect">Active User (Role)</label>
+          <select id="userSelect"></select>
+        </div>
+        <button id="undoBtn" class="btn btn-secondary" title="Undo last Command">↩ Undo</button>
+        <button id="runDemoBtn" class="btn btn-accent">▶ Run Patterns Demo</button>
+      </div>
+    </header>
+
+    <!-- Toast / Permission Feedback Banner -->
+    <div id="toastBanner" class="toast hidden"></div>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-strip" id="kpiStrip"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="devices">1. Devices &amp; Catalog</button>
+      <button class="tab" data-tab="rooms">2. Rooms, Groups &amp; Scenes</button>
+      <button class="tab" data-tab="rules">3. Automation Rules</button>
+      <button class="tab" data-tab="monitoring">4. Monitoring &amp; Alerts</button>
+      <button class="tab" data-tab="energy">5. Energy Policies</button>
+      <button class="tab" data-tab="users">6. Users &amp; Patterns</button>
+    </nav>
+
+    <!-- Main Tab Panels -->
+    <main class="content">
+      <!-- TAB 1: DEVICES & CATALOG -->
+      <section id="tab-devices" class="tab-panel active">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Register Simulated Device</h2>
+              <span class="badge">Abstract Factory + Adapter</span>
+            </div>
+            <form id="addDeviceForm" class="form-grid">
+              <div class="field">
+                <label for="devName">Device Name</label>
+                <input id="devName" type="text" placeholder="e.g. Hallway Smart Light" required />
+              </div>
+              <div class="field">
+                <label for="devVendor">Vendor</label>
+                <select id="devVendor">
+                  <option value="LuminaHome">LuminaHome (LuminaSDK)</option>
+                  <option value="AeroTech">AeroTech (AeroAPI)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="devCategory">Category</label>
+                <select id="devCategory">
+                  <option value="Lighting">Lighting</option>
+                  <option value="Climate">Climate / Thermostat</option>
+                  <option value="Power">Power / Smart Plug</option>
+                  <option value="Sensor">Environmental Sensor</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="devRoom">Assign to Room / Group</label>
+                <select id="devRoom"></select>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">+ Register Device</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Command History</h2>
+              <span class="badge">Command Invoker</span>
+            </div>
+            <div id="commandHistoryList" class="scroll-list compact-list"></div>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-header">
+            <h2>Registered Smart Devices</h2>
+            <span class="muted" id="deviceCountLabel"></span>
+          </div>
+          <div id="deviceCardsGrid" class="device-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROOMS, GROUPS & SCENES -->
+      <section id="tab-rooms" class="tab-panel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Nested Home Hierarchy</h2>
+              <span class="badge">Composite Pattern</span>
+            </div>
+            <form id="addGroupForm" class="inline-form">
+              <select id="parentGroupSelect" title="Parent node"></select>
+              <select id="newGroupType">
+                <option value="Room">Room</option>
+                <option value="Group">Device Group</option>
+                <option value="Floor">Floor</option>
+              </select>
+              <input id="newGroupName" type="text" placeholder="Name (e.g. Study Room)" required />
+              <button type="submit" class="btn btn-primary">+ Add</button>
+            </form>
+            <div id="compositeTree" class="tree-container mt-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Reusable Scenes</h2>
+              <span class="badge">Command Macro</span>
+            </div>
+            <div id="scenesList" class="stack-list"></div>
+
+            <hr class="divider" />
+            <h3>Create Custom Scene</h3>
+            <form id="addSceneForm" class="form-grid mt-8">
+              <div class="field">
+                <label for="sceneName">Scene Name</label>
+                <input id="sceneName" type="text" placeholder="e.g. Movie Time" required />
+              </div>
+              <div class="field">
+                <label for="sceneAction">Action on Selected Devices</label>
+                <select id="sceneAction">
+                  <option value="off">Turn OFF selected</option>
+                  <option value="on">Turn ON selected</option>
+                </select>
+              </div>
+              <div class="field full-width">
+                <label>Select Devices</label>
+                <div id="sceneDevicesCheckboxes" class="checkbox-grid"></div>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">+ Save Scene</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUTOMATION RULES & SCHEDULES -->
+      <section id="tab-rules" class="tab-panel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Build Automation Rule</h2>
+              <span class="badge">Builder Pattern</span>
+            </div>
+            <form id="addRuleForm" class="form-grid">
+              <div class="field full-width">
+                <label for="ruleName">Rule Name</label>
+                <input id="ruleName" type="text" placeholder="e.g. Cool Bedroom on Heatwave" required />
+              </div>
+              <div class="field">
+                <label for="ruleTrigger">Trigger Condition</label>
+                <select id="ruleTrigger">
+                  <option value="temperature_above">Temperature Above (°C)</option>
+                  <option value="power_above">Power Above (W)</option>
+                  <option value="schedule">Recurring Schedule (HH:MM)</option>
+                  <option value="device_fault">On Device Fault</option>
+                </select>
+              </div>
+              <div class="field" id="ruleThresholdGroup">
+                <label for="ruleThreshold">Threshold / Time</label>
+                <input id="ruleThreshold" type="text" value="28" />
+              </div>
+              <div class="field">
+                <label for="ruleTarget">Target Device / Room</label>
+                <select id="ruleTarget"></select>
+              </div>
+              <div class="field">
+                <label for="ruleAction">Action</label>
+                <select id="ruleAction">
+                  <option value="turn_on">Turn ON Target</option>
+                  <option value="turn_off">Turn OFF Target</option>
+                  <option value="run_scene">Run Scene ("Good Night")</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">+ Build &amp; Activate Rule</button>
+            </form>
+
+            <div class="schedule-sim mt-16">
+              <span>Simulate Recurring Schedule Clock:</span>
+              <input id="simTimeInput" type="time" value="23:00" />
+              <button id="simTimeBtn" class="btn btn-secondary">Trigger Time</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Configured Rules</h2>
+              <span class="muted">Enable / Disable</span>
+            </div>
+            <div id="rulesList" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-header">
+            <h2>Rule Execution History</h2>
+            <span class="muted">Live Audit Trail</span>
+          </div>
+          <div id="ruleHistoryList" class="scroll-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MONITORING, ALERTS & ESCALATION -->
+      <section id="tab-monitoring" class="tab-panel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Live Sensor Readings &amp; Simulator</h2>
+              <span class="badge">Observer Subject</span>
+            </div>
+            <div id="sensorSimulatorList" class="stack-list"></div>
+
+            <hr class="divider" />
+            <h3>Alert Subscriptions (Observer Pattern)</h3>
+            <p class="muted">Toggle which users receive real-time sensor &amp; fault notifications.</p>
+            <div id="subscriptionToggles" class="stack-list mt-8"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Escalated Alerts</h2>
+              <span class="badge">Chain of Responsibility</span>
+            </div>
+            <div id="alertsList" class="scroll-list"></div>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-header">
+            <h2>Subscriber Notification Inbox</h2>
+            <span class="muted">Delivered to Subscribed Observers</span>
+          </div>
+          <div id="userInboxList" class="scroll-list compact-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ENERGY POLICIES & REPORTING -->
+      <section id="tab-energy" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Energy Saving Strategy</h2>
+            <span class="badge">Strategy Pattern</span>
+          </div>
+          <p class="muted">
+            Switch policies dynamically to adjust device targets and compare daily simulated consumption &amp; savings.
+          </p>
+          <div id="policySelectorCards" class="policy-grid mt-12"></div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-header">
+            <h2>Daily Consumption &amp; Savings Comparison</h2>
+            <span class="muted">Simulated 8h Weighted Load</span>
+          </div>
+          <div id="energyComparisonTable"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: USERS, HOUSEHOLDS & PATTERNS -->
+      <section id="tab-users" class="tab-panel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <h2>Users, Roles &amp; Guest Restrictions</h2>
+              <span class="badge">Access Control</span>
+            </div>
+            <form id="addUserForm" class="form-grid">
+              <div class="field">
+                <label for="newUserName">Full Name</label>
+                <input id="newUserName" type="text" placeholder="e.g. Nadia Samir" required />
+              </div>
+              <div class="field">
+                <label for="newUserEmail">Email</label>
+                <input id="newUserEmail" type="email" placeholder="nadia@home.io" required />
+              </div>
+              <div class="field">
+                <label for="newUserRole">Role</label>
+                <select id="newUserRole">
+                  <option value="Member">Member (Full device &amp; rule control)</option>
+                  <option value="Guest">Guest (Restricted rooms only)</option>
+                  <option value="Owner">Owner (Full admin + users/homes)</option>
+                </select>
+              </div>
+              <div class="field" id="guestRoomsField">
+                <label>Guest Allowed Rooms</label>
+                <div id="guestRoomCheckboxes" class="checkbox-grid"></div>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">+ Register User</button>
+            </form>
+
+            <hr class="divider" />
+            <form id="addHomeForm" class="inline-form">
+              <input id="newHomeName" type="text" placeholder="New Home Name (Owner only)" required />
+              <button type="submit" class="btn btn-secondary">+ Create Home</button>
+            </form>
+
+            <div id="usersList" class="stack-list mt-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Implemented GoF Design Patterns (9)</h2>
+              <span class="badge">7 Required + 2 Bonus</span>
+            </div>
+            <div id="patternsSummaryList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pattern Demo Trace Modal -->
+  <div id="demoModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2>End-to-End GoF Patterns Execution Trace</h2>
+        <button id="closeDemoModal" class="btn btn-secondary">Close</button>
+      </div>
+      <p class="muted mt-8">
+        Live execution proof covering Creational, Structural, and Behavioral patterns in sequence:
+      </p>
+      <div id="demoTraceSteps" class="stack-list mt-12"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

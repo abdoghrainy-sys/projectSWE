@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- saved from url=(0034)chrome://inspect/#remote-debugging -->
+<html lang="en"><!--
+Copyright 2012 The Chromium Authors
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file.
+--><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Inspect with Chrome Developer Tools</title>
+<link rel="stylesheet" href="chrome://resources/css/text_defaults.css">
+<link rel="stylesheet" href="chrome://inspect/inspect.css">
+<script type="module" src="chrome://inspect/inspect.js"></script>
+</head>
+
+<body>
+
+<div id="infobar">Port forwarding is active. Closing this page terminates it.</div>
+<div id="container">
+  <div id="navigation">
+    <h1 id="caption">DevTools</h1>
+  <div class="tab-header" id="tab-devices"><button>Devices</button></div><div class="tab-header" id="tab-pages"><button>Pages</button></div><div class="tab-header" id="tab-extensions"><button>Extensions</button></div><div class="tab-header" id="tab-apps"><button>Apps</button></div><div class="tab-header" id="tab-workers"><button>Shared workers</button></div><div class="tab-header" id="tab-service-workers"><button>Service workers</button></div><div class="tab-header" id="tab-shared-storage-worklets"><button>Shared storage worklets</button></div><div class="tab-header selected" id="tab-remote-debugging"><button aria-current="true">Remote debugging</button></div><div class="tab-header" id="tab-native-ui" hidden=""><button>Native UI</button></div><div class="tab-header" id="tab-other"><button>Other</button></div></div>
+  <div id="content">
+    <div id="devices">
+      <h2 class="content-header">Devices</h2>
+      <div id="device-settings">
+        <div class="settings-bar">
+          <label title="Enable Remote Debugging of Chrome for Android over raw USB
+                        interface (no need to install / run Android Debug Bridge).">
+            <input id="discover-usb-devices-enable" type="checkbox">
+            Discover USB devices
+          </label>
+          <button id="port-forwarding-config-open">
+              Port forwarding...</button>
+        </div>
+        <div class="settings-bar">
+          <label title="Enable Remote Debugging over network.">
+            <input id="discover-tcp-devices-enable" type="checkbox">
+            Discover network targets
+          </label>
+          <button id="tcp-discovery-config-open">
+            Configure...</button>
+        </div>
+        <button id="node-frontend" class="action node-frontend-action">
+          Open dedicated DevTools for Node
+        </button>
+      </div>
+      <div id="devices-help" hidden="">No devices detected. Please read the
+        <a href="https://developers.google.com/chrome-developer-tools/docs/remote-debugging">
+        remote debugging documentation</a> to verify your device is enabled for
+        USB debugging.
+      </div>
+      <div id="devices-incognito" hidden="">
+        Remote debugging is not available in Incognito mode.
+      </div>
+      <div id="devices-stale" hidden="">
+        Device information is stale.
+      </div>
+      <div id="devices-not-responding" hidden="">
+        Device discovery is not responding. Please disconnect unresponsive devices.
+      </div>
+      <div id="devices-list"><div id="device:localhost" class="device"><div class="device-header"><div class="device-name">Remote Target</div><div class="device-serial">#LOCALHOST</div><div class="device-ports"></div></div><div class="browsers"><div id="localhost:9222" class="browser" hidden=""><div class="browser-header"><div class="browser-name">localhost:9222</div><div class="used-for-port-forwarding" hidden="" title="This browser is used for port forwarding. Closing it will drop current connections."></div><span class="action" tabindex="1">trace</span></div><div class="list pages"></div></div><div id="localhost:9229" class="browser" hidden=""><div class="browser-header"><div class="browser-name">localhost:9229</div><div class="used-for-port-forwarding" hidden="" title="This browser is used for port forwarding. Closing it will drop current connections."></div><span class="action" tabindex="1">trace</span></div><div class="list pages"></div></div></div><div class="device-auth"></div></div></div>
+    </div>
+    <div id="pages">
+      <h2 class="content-header">Pages</h2>
+      <div id="pages-list" class="list pages"><div class="row"><div class="properties-box"><img><div class="subrow-box"><div class="subrow"><div class="name">Inspect with Chrome Developer Tools</div><div class="url">chrome://inspect/#remote-debugging</div></div><div class="actions"><span class="action" tabindex="1">inspect</span><span class="action" tabindex="1">pause</span></div></div></div></div><div class="row"><div class="properties-box"><img><div class="subrow-box"><div class="subrow"><div class="name">SmartHome OS — Automation &amp; Energy Management</div><div class="url">http://localhost:8080/</div></div><div class="actions"><span class="action" tabindex="1">inspect</span><span class="action" tabindex="1">pause</span></div></div></div></div></div>
+    </div>
+    <div id="extensions">
+      <h2 class="content-header">Extensions</h2>
+      <div id="extensions-list" class="list"><div class="row"><div class="properties-box"><img><div class="subrow-box"><div class="subrow"><div class="name">chrome-extension://ghbmnnjooekpmoecnnnilnnbdlolhkhi/offscreendocument.html?randomPercentageForSampli…</div><div class="url">chrome-extension://ghbmnnjooekpmoecnnnilnnbdlolhkhi/offscreendocument.html?randomPercentageForSampli…</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div><div class="row guest"><div class="properties-box"><img><div class="subrow-box"><div class="subrow"><div class="name">https://docs.google.com/offline/extension/frame?ouid=u828182b4d866559b</div><div class="url">https://docs.google.com/offline/extension/frame?ouid=u828182b4d866559b</div></div><div class="actions"></div></div></div></div></div></div>
+    </div>
+    <div id="apps">
+      <h2 class="content-header">Apps</h2>
+      <div id="apps-list" class="list"></div>
+    </div>
+    <div id="workers">
+      <h2 class="content-header">Shared workers</h2>
+      <div id="workers-list" class="list"></div>
+    </div>
+    <div id="service-workers">
+      <h2 class="content-header">Service workers</h2>
+      <div id="service-workers-list" class="list"></div>
+    </div>
+    <div id="shared-storage-worklets">
+      <h2 class="content-header">Shared storage worklets</h2>
+      <div id="shared-storage-worklets-list" class="list"></div>
+    </div>
+    <div id="remote-debugging" class="selected">
+      <h2 class="content-header">Remote debugging</h2>
+      <div class="settings-bar">
+        <label class="full-width">
+          <input id="remote-debugging-enabled" type="checkbox">
+          <span>Allow remote debugging for this browser instance</span>
+        </label>
+      </div>
+      <p class="remote-debugging-text">
+        Turning on this setting allows external apps to request full control of
+        this browser. This includes read access to your saved data, cookies and
+        site data, and the ability to navigate to any URL.
+      </p>
+      <p class="remote-debugging-text">
+        Only web developers should turn on this feature, and only use it with
+        trusted apps.
+      </p>
+      <div id="remote-debugging-address-container" class="remote-debugging-text">
+        <span>Server running at: </span>
+        <code id="remote-debugging-address">127.0.0.1:9222</code>
+      </div>
+      <p class="remote-debugging-text">
+        <a href="https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session" target="_blank">Learn about connecting to Chrome DevTools for agents</a>
+      </p>
+    </div>
+    <div id="native-ui" hidden="">
+      <h2 class="content-header">Native UI</h2>
+        <div class="settings-bar">
+          <button id="launch-ui-devtools" hidden="">
+            Inspect Native UI</button>
+            <label id="bubble-locking-label" title="Prevent bubbles from closing on focus lost.">
+              <input id="bubble-locking-checkbox" type="checkbox">
+              Bubble Locking
+            </label>
+        </div>
+        <div id="ui-devtools-disabled-text" hidden="">
+          The following front-end is running:</div>
+        <div id="ui-devtools-enabled-text" hidden="">
+          Click to start a single-use session for native UI inspection.</div>
+        <div id="native-ui-list" class="list"></div>
+    </div>
+    <div id="other">
+      <h2 class="content-header">Other</h2>
+      <div id="others-list" class="list"><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">chrome-extension://ghbmnnjooekpmoecnnnilnnbdlolhkhi/offscreendocument.html?randomPercentageForSampli…</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">chrome://inspect/#remote-debugging</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">chrome://omnibox-popup.top-chrome/omnibox_popup_aim.html</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">chrome://omnibox-popup.top-chrome/</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">http://localhost:8080/</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div><div class="row"><div class="properties-box"><div class="subrow-box"><div class="subrow"><div class="url">chrome://tab-search.top-chrome/</div></div><div class="actions"><span class="action" tabindex="1">inspect</span></div></div></div></div></div>
+    </div>
+  </div>
+</div>
+<dialog id="config-dialog" class="config">
+  <div id="config-dialog-close" class="close-button"></div>
+  <div id="port-forwarding-config-title" class="title port-forwarding">Port forwarding settings</div>
+  <div id="target-discovery-config-title" class="title target-discovery">Target discovery settings</div>
+  <div id="config-list" class="list">
+  </div>
+  <div id="port-forwarding-message" class="message port-forwarding">
+      Define the listening port on your device that maps to a port accessible
+      from your development machine.
+      <a href="https://developer.chrome.com/devtools/docs/remote-debugging#reverse-port-forwarding" target="_blank">Learn more</a>
+  </div>
+  <div id="targets-message" class="message target-discovery">
+      Specify hosts and ports of the target discovery servers.
+  </div>
+  <div class="config-buttons">
+    <label class="port-forwarding-container">
+      <input id="port-forwarding-enable" type="checkbox">Enable port forwarding
+    </label>
+    <button id="button-done">Done</button>
+  </div>
+</dialog>
+
+
+</body></html>
